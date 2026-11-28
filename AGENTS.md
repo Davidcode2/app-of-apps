@@ -468,6 +468,7 @@ Git is the source of truth. To rollback:
 │   └── joy-alemazung-cms/
 ├── keycloak-app.yaml
 │   └── keycloak/                       # Shared identity provider and its existing namespace
+├── retired-shop-namespaces.yaml        # Temporary adoption before decommissioning
 ├── schluesselmomente-app.yaml
 │   └── schluesselmomente/
 ├── umami-app.yaml
