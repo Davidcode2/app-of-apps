@@ -24,9 +24,8 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: keycloak
-          # NOTE: This image tag is auto-updated by GitHub Actions
-          # Do not manually edit - the workflow will overwrite this
-          image: ghcr.io/davidcode2/teachme-keycloak:sha-c4cf857
+          # Built by keycloak-runtime and promoted through GitOps.
+          image: ghcr.io/davidcode2/keycloak-runtime@sha256:5a23e9c7cfe2150064fa44dc90cecee13d074fb6ba0514c6d46fec16a4a67dcb
           ports:
             - containerPort: 8080
               protocol: TCP
