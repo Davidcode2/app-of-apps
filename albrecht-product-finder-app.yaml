@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: albrecht-product-finder
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    # Lowercase owner: GitHub App auth for GitOps read access is case-sensitive.
+    repoURL: https://github.com/davidcode2/app-of-apps
+    targetRevision: HEAD
+    path: albrecht-product-finder
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: albrecht-product-finder
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: albrecht-product-finder
+  namespace: albrecht-product-finder
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - healthcare.demo.jakob-lingel.dev
+    secretName: albrecht-product-finder-tls
+  rules:
+  - host: healthcare.demo.jakob-lingel.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: albrecht-product-finder
+            port:
+              number: 80
