@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: albrecht-product-finder
+  namespace: albrecht-product-finder
+spec:
+  selector:
+    app: albrecht-product-finder
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP
