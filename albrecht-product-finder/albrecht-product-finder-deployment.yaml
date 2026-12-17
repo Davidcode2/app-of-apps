@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: albrecht-product-finder
-        image: ghcr.io/davidcode2/albrecht-product-finder:0.1.4
+        image: ghcr.io/davidcode2/albrecht-product-finder:0.1.5
         ports:
         - containerPort: 8080
         resources:
